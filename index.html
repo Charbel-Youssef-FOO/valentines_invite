@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Quick Question</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            /* PASTE YOUR BACKGROUND IMAGE URL BELOW */
+            background: url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 90%;
+        }
+
+        #center-image {
+            /* PASTE YOUR CENTER IMAGE URL BELOW */
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease-in-out;
+            font-size: 18px;
+        }
+
+        #yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="center-image" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpqcXN3ZzR0bmR3eHl3eHl3eHl3eHl3eHl3eHl3eHl3eHl3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZAmS/cLS19YJStm7u0/giphy.gif" alt="Center Image">
+        
+        <h1>Will you be my Valentine?</h1>
+
+        <div class="buttons">
+            <button id="yes-btn" onclick="sayYes()">YES</button>
+            <button id="no-btn" onclick="shrinkNo()">NO</button>
+        </div>
+    </div>
+
+    <script>
+        let yesScale = 1;
+        let noScale = 1;
+
+        function shrinkNo() {
+            // Increase Yes size
+            yesScale += 0.4;
+            document.getElementById('yes-btn').style.transform = `scale(${yesScale})`;
+            
+            // Decrease No size
+            noScale -= 0.15;
+            if (noScale < 0.2) noScale = 0.2; // Don't let it disappear entirely
+            document.getElementById('no-btn').style.transform = `scale(${noScale})`;
+            
+            // Move buttons slightly so they don't overlap as badly
+            document.querySelector('.buttons').style.gap = (20 * yesScale) + "px";
+        }
+
+        function sayYes() {
+            document.querySelector('.container').innerHTML = `
+                <img id="center-image" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2ZyeXpueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlIDUEXKHqySTNG/giphy.gif">
+                <h1>Yay! I knew you'd say yes! ❤️</h1>
+            `;
+        }
+    </script>
+</body>
+</html>
